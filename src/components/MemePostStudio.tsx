@@ -190,34 +190,34 @@ export const MemePostStudio: React.FC<MemePostStudioProps> = ({
           <button
             type="button"
             onClick={handleCopyPostImage}
-            className="flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 font-bold text-sm border border-slate-700 hover:border-slate-600 transition-all active:scale-95 cursor-pointer"
+            className="flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-white hover:bg-slate-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 font-bold text-sm border border-slate-300 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-600 shadow-sm dark:shadow-none transition-all active:scale-95 cursor-pointer"
           >
-            <Copy className="w-4 h-4 text-purple-400" />
+            <Copy className="w-4 h-4 text-purple-600 dark:text-purple-400" />
             <div className="flex flex-col text-left">
               <span className="leading-tight">Copy Image</span>
-              <span className="text-[10px] text-slate-400 font-normal">Paste to Discord / Slack</span>
+              <span className="text-[10px] text-slate-500 dark:text-slate-400 font-normal">Paste to Discord / Slack</span>
             </div>
           </button>
         </div>
       </div>
 
       {/* Right Column: Meme Post Template & Card Customization Controls */}
-      <div className="flex-1 w-full flex flex-col gap-5 p-5 rounded-2xl bg-slate-800/80 border border-slate-700/80 backdrop-blur-md shadow-xl">
-        <div className="flex items-center justify-between border-b border-slate-700/60 pb-3">
+      <div className="flex-1 w-full flex flex-col gap-5 p-5 rounded-2xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 backdrop-blur-md shadow-md dark:shadow-xl">
+        <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-700/60 pb-3">
           <div className="flex items-center gap-2">
-            <Share2 className="w-4 h-4 text-emerald-400" />
-            <h3 className="font-bold text-slate-100 text-sm tracking-wide">
+            <Share2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+            <h3 className="font-bold text-slate-900 dark:text-slate-100 text-sm tracking-wide">
               Meme Post Layout &amp; Card Style
             </h3>
           </div>
-          <span className="text-[11px] font-semibold text-emerald-300 bg-emerald-950/60 border border-emerald-500/30 px-2 py-0.5 rounded-full">
+          <span className="text-[11px] font-semibold text-emerald-800 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-500/30 px-2 py-0.5 rounded-full">
             Social Ready
           </span>
         </div>
 
         {/* 1. Format Selector Chips */}
         <div className="flex flex-col gap-2">
-          <label className="text-xs font-bold uppercase tracking-wider text-slate-300">
+          <label className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
             Post Format Template
           </label>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -231,12 +231,12 @@ export const MemePostStudio: React.FC<MemePostStudioProps> = ({
                   onClick={() => updatePostField('format', fmt.id)}
                   className={`flex items-center gap-2 p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                     isSelected
-                      ? 'bg-emerald-600/30 border-emerald-400 text-white shadow-md'
-                      : 'bg-slate-900/60 border-slate-700/70 text-slate-300 hover:bg-slate-700/50'
+                      ? 'bg-emerald-50 dark:bg-emerald-600/30 border-emerald-500 dark:border-emerald-400 text-emerald-950 dark:text-white shadow-sm dark:shadow-md'
+                      : 'bg-slate-50 dark:bg-slate-900/60 border-slate-200 dark:border-slate-700/70 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/50'
                   }`}
                   title={fmt.desc}
                 >
-                  <Icon className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <Icon className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                   <span className="text-xs font-bold truncate">{fmt.label}</span>
                 </button>
               );
@@ -246,9 +246,9 @@ export const MemePostStudio: React.FC<MemePostStudioProps> = ({
 
         {/* Quick Top / Bottom Meme Captions when in Classic Macro or using a Template */}
         {onUpdateCaptions && (postConfig.format === 'classic_macro' || Boolean(memeConfig.templateId)) && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-3.5 rounded-xl bg-slate-900/70 border border-slate-700/70">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700/70">
             <div className="flex flex-col gap-1">
-              <label className="text-[10px] font-bold uppercase text-slate-400">
+              <label className="text-[10px] font-bold uppercase text-slate-600 dark:text-slate-400">
                 Top Meme Caption
               </label>
               <input
@@ -256,11 +256,11 @@ export const MemePostStudio: React.FC<MemePostStudioProps> = ({
                 value={memeConfig.topCaption}
                 onChange={(e) => onUpdateCaptions(e.target.value.toUpperCase(), memeConfig.bottomCaption)}
                 placeholder="TOP CAPTION..."
-                className="px-2.5 py-1.5 text-xs font-bold bg-slate-950 text-white rounded-lg border border-slate-700 focus:border-amber-500 outline-none uppercase"
+                className="px-2.5 py-1.5 text-xs font-bold bg-white dark:bg-slate-950 text-slate-900 dark:text-white rounded-lg border border-slate-300 dark:border-slate-700 focus:border-amber-500 outline-none uppercase"
               />
             </div>
             <div className="flex flex-col gap-1">
-              <label className="text-[10px] font-bold uppercase text-slate-400">
+              <label className="text-[10px] font-bold uppercase text-slate-600 dark:text-slate-400">
                 Bottom Meme Caption
               </label>
               <input
@@ -268,7 +268,7 @@ export const MemePostStudio: React.FC<MemePostStudioProps> = ({
                 value={memeConfig.bottomCaption}
                 onChange={(e) => onUpdateCaptions(memeConfig.topCaption, e.target.value.toUpperCase())}
                 placeholder="BOTTOM CAPTION..."
-                className="px-2.5 py-1.5 text-xs font-bold bg-slate-950 text-white rounded-lg border border-slate-700 focus:border-amber-500 outline-none uppercase"
+                className="px-2.5 py-1.5 text-xs font-bold bg-white dark:bg-slate-950 text-slate-900 dark:text-white rounded-lg border border-slate-300 dark:border-slate-700 focus:border-amber-500 outline-none uppercase"
               />
             </div>
           </div>
@@ -276,7 +276,7 @@ export const MemePostStudio: React.FC<MemePostStudioProps> = ({
 
         {/* 2. Main Post Text / Caption */}
         <div className="flex flex-col gap-2">
-          <label className="text-xs font-bold uppercase tracking-wider text-slate-300">
+          <label className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
             Post Text / Headline Caption
           </label>
           <textarea
@@ -284,55 +284,55 @@ export const MemePostStudio: React.FC<MemePostStudioProps> = ({
             value={postConfig.postText}
             onChange={(e) => updatePostField('postText', e.target.value)}
             placeholder="Type your meme post headline..."
-            className="w-full p-2.5 text-sm bg-slate-900 text-white rounded-xl border border-slate-700 focus:border-emerald-500 outline-none resize-none font-medium"
+            className="w-full p-2.5 text-sm bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white rounded-xl border border-slate-300 dark:border-slate-700 focus:border-emerald-500 outline-none resize-none font-medium placeholder-slate-400 dark:placeholder-slate-500"
           />
         </div>
 
         {/* 3. Format-specific controls */}
         {postConfig.format === 'social_tweet' && (
-          <div className="grid grid-cols-2 gap-3 p-3.5 rounded-xl bg-slate-900/70 border border-slate-700/70">
+          <div className="grid grid-cols-2 gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700/70">
             <div className="flex flex-col gap-1">
-              <label className="text-[11px] font-bold uppercase text-slate-400 flex items-center gap-1">
-                <User className="w-3 h-3 text-emerald-400" /> Author Name
+              <label className="text-[11px] font-bold uppercase text-slate-600 dark:text-slate-400 flex items-center gap-1">
+                <User className="w-3 h-3 text-emerald-600 dark:text-emerald-400" /> Author Name
               </label>
               <input
                 type="text"
                 value={postConfig.authorName}
                 onChange={(e) => updatePostField('authorName', e.target.value)}
-                className="px-2.5 py-1.5 text-xs bg-slate-950 text-white rounded-lg border border-slate-700 outline-none"
+                className="px-2.5 py-1.5 text-xs bg-white dark:bg-slate-950 text-slate-900 dark:text-white rounded-lg border border-slate-300 dark:border-slate-700 outline-none"
               />
             </div>
 
             <div className="flex flex-col gap-1">
-              <label className="text-[11px] font-bold uppercase text-slate-400 flex items-center gap-1">
-                <AtSign className="w-3 h-3 text-cyan-400" /> Handle
+              <label className="text-[11px] font-bold uppercase text-slate-600 dark:text-slate-400 flex items-center gap-1">
+                <AtSign className="w-3 h-3 text-cyan-600 dark:text-cyan-400" /> Handle
               </label>
               <input
                 type="text"
                 value={postConfig.authorHandle}
                 onChange={(e) => updatePostField('authorHandle', e.target.value)}
-                className="px-2.5 py-1.5 text-xs bg-slate-950 text-white rounded-lg border border-slate-700 outline-none"
+                className="px-2.5 py-1.5 text-xs bg-white dark:bg-slate-950 text-slate-900 dark:text-white rounded-lg border border-slate-300 dark:border-slate-700 outline-none"
               />
             </div>
 
             <div className="flex flex-col gap-1">
-              <label className="text-[11px] font-bold uppercase text-slate-400">Likes Counter</label>
+              <label className="text-[11px] font-bold uppercase text-slate-600 dark:text-slate-400">Likes Counter</label>
               <input
                 type="text"
                 value={postConfig.likesCount}
                 onChange={(e) => updatePostField('likesCount', e.target.value)}
-                className="px-2.5 py-1.5 text-xs bg-slate-950 text-white rounded-lg border border-slate-700 outline-none"
+                className="px-2.5 py-1.5 text-xs bg-white dark:bg-slate-950 text-slate-900 dark:text-white rounded-lg border border-slate-300 dark:border-slate-700 outline-none"
               />
             </div>
 
             <div className="flex flex-col gap-1">
-              <label className="text-[11px] font-bold uppercase text-slate-400">Card Theme</label>
+              <label className="text-[11px] font-bold uppercase text-slate-600 dark:text-slate-400">Card Theme</label>
               <div className="flex gap-2">
                 <button
                   type="button"
                   onClick={() => updatePostField('theme', 'dark')}
-                  className={`flex-1 py-1.5 rounded-lg text-xs font-bold ${
-                    postConfig.theme === 'dark' ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-slate-400'
+                  className={`flex-1 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
+                    postConfig.theme === 'dark' ? 'bg-emerald-600 text-white' : 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-400'
                   }`}
                 >
                   Dark
@@ -340,8 +340,8 @@ export const MemePostStudio: React.FC<MemePostStudioProps> = ({
                 <button
                   type="button"
                   onClick={() => updatePostField('theme', 'light')}
-                  className={`flex-1 py-1.5 rounded-lg text-xs font-bold ${
-                    postConfig.theme === 'light' ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-slate-400'
+                  className={`flex-1 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
+                    postConfig.theme === 'light' ? 'bg-emerald-600 text-white' : 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-400'
                   }`}
                 >
                   Light
@@ -352,8 +352,8 @@ export const MemePostStudio: React.FC<MemePostStudioProps> = ({
         )}
 
         {postConfig.format === 'breaking_news' && (
-          <div className="flex flex-col gap-2 p-3.5 rounded-xl bg-slate-900/70 border border-slate-700/70">
-            <label className="text-[11px] font-bold uppercase text-slate-400">
+          <div className="flex flex-col gap-2 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700/70">
+            <label className="text-[11px] font-bold uppercase text-slate-600 dark:text-slate-400">
               Breaking News Ticker Banner
             </label>
             <input
@@ -361,59 +361,59 @@ export const MemePostStudio: React.FC<MemePostStudioProps> = ({
               value={postConfig.breakingHeadline || ''}
               onChange={(e) => updatePostField('breakingHeadline', e.target.value)}
               placeholder="BREAKING NEWS HEADLINE..."
-              className="px-3 py-2 text-xs font-bold bg-slate-950 text-yellow-300 rounded-lg border border-slate-700 outline-none uppercase"
+              className="px-3 py-2 text-xs font-bold bg-white dark:bg-slate-950 text-amber-800 dark:text-yellow-300 rounded-lg border border-slate-300 dark:border-slate-700 outline-none uppercase"
             />
           </div>
         )}
 
         {postConfig.format === 'two_panel' && (
-          <div className="flex flex-col gap-3 p-3.5 rounded-xl bg-slate-900/70 border border-slate-700/70">
+          <div className="flex flex-col gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700/70">
             <div className="grid grid-cols-3 gap-2">
               <div className="col-span-2">
-                <label className="text-[10px] font-bold uppercase text-slate-400 block mb-1">
+                <label className="text-[10px] font-bold uppercase text-slate-600 dark:text-slate-400 block mb-1">
                   Panel 1 Label (Expectation)
                 </label>
                 <input
                   type="text"
                   value={postConfig.panel1Title || ''}
                   onChange={(e) => updatePostField('panel1Title', e.target.value)}
-                  className="w-full px-2.5 py-1.5 text-xs bg-slate-950 text-white rounded-lg border border-slate-700 outline-none uppercase font-bold"
+                  className="w-full px-2.5 py-1.5 text-xs bg-white dark:bg-slate-950 text-slate-900 dark:text-white rounded-lg border border-slate-300 dark:border-slate-700 outline-none uppercase font-bold"
                 />
               </div>
               <div>
-                <label className="text-[10px] font-bold uppercase text-slate-400 block mb-1">
+                <label className="text-[10px] font-bold uppercase text-slate-600 dark:text-slate-400 block mb-1">
                   Emoji 1
                 </label>
                 <input
                   type="text"
                   value={postConfig.panel1Emoji || '😎'}
                   onChange={(e) => updatePostField('panel1Emoji', e.target.value)}
-                  className="w-full px-2.5 py-1.5 text-center text-base bg-slate-950 text-white rounded-lg border border-slate-700 outline-none"
+                  className="w-full px-2.5 py-1.5 text-center text-base bg-white dark:bg-slate-950 text-slate-900 dark:text-white rounded-lg border border-slate-300 dark:border-slate-700 outline-none"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-3 gap-2">
               <div className="col-span-2">
-                <label className="text-[10px] font-bold uppercase text-slate-400 block mb-1">
+                <label className="text-[10px] font-bold uppercase text-slate-600 dark:text-slate-400 block mb-1">
                   Panel 2 Label (Reality)
                 </label>
                 <input
                   type="text"
                   value={postConfig.panel2Title || ''}
                   onChange={(e) => updatePostField('panel2Title', e.target.value)}
-                  className="w-full px-2.5 py-1.5 text-xs bg-slate-950 text-white rounded-lg border border-slate-700 outline-none uppercase font-bold"
+                  className="w-full px-2.5 py-1.5 text-xs bg-white dark:bg-slate-950 text-slate-900 dark:text-white rounded-lg border border-slate-300 dark:border-slate-700 outline-none uppercase font-bold"
                 />
               </div>
               <div>
-                <label className="text-[10px] font-bold uppercase text-slate-400 block mb-1">
+                <label className="text-[10px] font-bold uppercase text-slate-600 dark:text-slate-400 block mb-1">
                   Emoji 2
                 </label>
                 <input
                   type="text"
                   value={postConfig.panel2Emoji || '🫠'}
                   onChange={(e) => updatePostField('panel2Emoji', e.target.value)}
-                  className="w-full px-2.5 py-1.5 text-center text-base bg-slate-950 text-white rounded-lg border border-slate-700 outline-none"
+                  className="w-full px-2.5 py-1.5 text-center text-base bg-white dark:bg-slate-950 text-slate-900 dark:text-white rounded-lg border border-slate-300 dark:border-slate-700 outline-none"
                 />
               </div>
             </div>
@@ -421,8 +421,8 @@ export const MemePostStudio: React.FC<MemePostStudioProps> = ({
         )}
 
         {/* Tip Box */}
-        <div className="p-3 rounded-xl bg-emerald-950/40 border border-emerald-500/30 text-emerald-300 text-xs flex items-center gap-2">
-          <Sparkles className="w-4 h-4 text-emerald-400 shrink-0" />
+        <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-500/30 text-emerald-800 dark:text-emerald-300 text-xs flex items-center gap-2">
+          <Sparkles className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
           <span>
             Every prompt automatically builds both a <strong>Loopable Animated Meme</strong> and an <strong>Instantly Downloadable Meme Image</strong>!
           </span>

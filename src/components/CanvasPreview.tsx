@@ -302,7 +302,7 @@ export const CanvasPreview: React.FC<CanvasPreviewProps> = ({ config, onExportSu
       </div>
 
       {/* Scrubber & Playback Controls Bar */}
-      <div className="w-full max-w-[480px] mt-3.5 px-3 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700/80 flex flex-col gap-2">
+      <div className="w-full max-w-[480px] mt-3.5 px-3 py-2.5 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 shadow-sm dark:shadow-none flex flex-col gap-2">
         {/* Timeline Slider */}
         <div className="flex items-center gap-3">
           <button
@@ -317,7 +317,7 @@ export const CanvasPreview: React.FC<CanvasPreviewProps> = ({ config, onExportSu
           <button
             type="button"
             onClick={handleReset}
-            className="p-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-300 transition-colors active:scale-95 cursor-pointer"
+            className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-300 transition-colors active:scale-95 cursor-pointer"
             title="Replay from start"
           >
             <RotateCcw className="w-4 h-4" />
@@ -329,10 +329,10 @@ export const CanvasPreview: React.FC<CanvasPreviewProps> = ({ config, onExportSu
             max={TOTAL_LOOP_FRAMES - 1}
             value={currentFrame}
             onChange={(e) => handleScrub(Number(e.target.value))}
-            className="flex-1 h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-purple-500"
+            className="flex-1 h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-purple-500"
           />
 
-          <div className="text-[11px] font-mono text-slate-400 font-semibold shrink-0 w-20 text-right">
+          <div className="text-[11px] font-mono text-slate-600 dark:text-slate-400 font-semibold shrink-0 w-20 text-right">
             {((currentFrame / TOTAL_LOOP_FRAMES) * DEFAULT_DURATION_SECONDS).toFixed(2)}s / 2.5s
           </div>
         </div>
@@ -350,7 +350,7 @@ export const CanvasPreview: React.FC<CanvasPreviewProps> = ({ config, onExportSu
           <Download className="w-4 h-4 text-white group-hover:-translate-y-0.5 transition-transform" />
           <div className="flex flex-col text-left">
             <span className="leading-tight">Download GIF</span>
-            <span className="text-[10px] text-purple-200 font-normal">Loopable • &lt; 2MB</span>
+            <span className="text-[10px] text-purple-100 dark:text-purple-200 font-normal">Loopable • &lt; 2MB</span>
           </div>
         </button>
 
@@ -359,12 +359,12 @@ export const CanvasPreview: React.FC<CanvasPreviewProps> = ({ config, onExportSu
           type="button"
           onClick={handleDownloadWebm}
           disabled={isExporting}
-          className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 text-sm font-bold border border-slate-700 hover:border-slate-600 transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
+          className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white hover:bg-slate-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 text-sm font-bold border border-slate-300 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-600 shadow-sm dark:shadow-none transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
         >
-          <Video className="w-4 h-4 text-purple-400" />
+          <Video className="w-4 h-4 text-purple-600 dark:text-purple-400" />
           <div className="flex flex-col text-left">
             <span className="leading-tight">Download Video</span>
-            <span className="text-[10px] text-slate-400 font-normal">.WebM Clip</span>
+            <span className="text-[10px] text-slate-500 dark:text-slate-400 font-normal">.WebM Clip</span>
           </div>
         </button>
       </div>
@@ -374,40 +374,40 @@ export const CanvasPreview: React.FC<CanvasPreviewProps> = ({ config, onExportSu
         <button
           type="button"
           onClick={handleDownloadPng}
-          className="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 text-xs font-semibold transition-colors cursor-pointer"
+          className="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-lg bg-white hover:bg-slate-50 dark:bg-slate-800/80 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-300 dark:border-slate-700 text-xs font-semibold transition-colors cursor-pointer"
           title="Download the current frozen frame as a transparent/crisp PNG sticker"
         >
-          <ImageIcon className="w-3.5 h-3.5 text-cyan-400" />
+          <ImageIcon className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
           <span className="truncate">PNG Sticker</span>
         </button>
 
         <button
           type="button"
           onClick={handleCopySnapshot}
-          className="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 text-xs font-semibold transition-colors cursor-pointer"
+          className="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-lg bg-white hover:bg-slate-50 dark:bg-slate-800/80 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-300 dark:border-slate-700 text-xs font-semibold transition-colors cursor-pointer"
           title="Copy current frame image to clipboard for Discord/Slack"
         >
-          <Copy className="w-3.5 h-3.5 text-amber-400" />
+          <Copy className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400" />
           <span className="truncate">Copy Image</span>
         </button>
 
         <button
           type="button"
           onClick={handleSaveMeme}
-          className="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-lg bg-purple-950/40 hover:bg-purple-900/60 text-purple-200 border border-purple-500/40 text-xs font-semibold transition-colors cursor-pointer"
+          className="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-lg bg-purple-50 hover:bg-purple-100 dark:bg-purple-950/40 dark:hover:bg-purple-900/60 text-purple-800 dark:text-purple-200 border border-purple-200 dark:border-purple-500/40 text-xs font-semibold transition-colors cursor-pointer"
           title="Save this custom meme recipe to your local history"
         >
-          <Bookmark className="w-3.5 h-3.5 text-purple-400" />
+          <Bookmark className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
           <span className="truncate">Save Meme</span>
         </button>
       </div>
 
       {/* Secondary Quick Action: Copy Frame Snapshot */}
-      <div className="w-full max-w-[480px] flex items-center justify-between text-xs text-slate-400 mt-2 px-1">
+      <div className="w-full max-w-[480px] flex items-center justify-between text-xs text-slate-600 dark:text-slate-400 mt-2 px-1">
         <button
           type="button"
           onClick={handleCopySnapshot}
-          className="flex items-center gap-1.5 hover:text-purple-300 transition-colors"
+          className="flex items-center gap-1.5 hover:text-purple-700 dark:hover:text-purple-300 transition-colors cursor-pointer"
         >
           <Copy className="w-3.5 h-3.5" />
           <span>Copy current frame image</span>
@@ -420,18 +420,18 @@ export const CanvasPreview: React.FC<CanvasPreviewProps> = ({ config, onExportSu
 
       {/* Status banner when complete or error */}
       {exportProgress.status === 'completed' && (
-        <div className="w-full max-w-[480px] mt-2 p-2.5 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-300 text-xs flex items-center gap-2">
-          <Sparkles className="w-4 h-4 text-emerald-400 shrink-0" />
+        <div className="w-full max-w-[480px] mt-2 p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-500/40 text-emerald-800 dark:text-emerald-300 text-xs flex items-center gap-2">
+          <Sparkles className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
           <span className="flex-1 truncate">
-            Downloaded <strong className="text-white">{exportProgress.fileName}</strong>{' '}
+            Downloaded <strong className="text-emerald-950 dark:text-white">{exportProgress.fileName}</strong>{' '}
             ({formatBytes(exportProgress.fileSizeBytes || 0)})
           </span>
         </div>
       )}
 
       {exportProgress.status === 'error' && (
-        <div className="w-full max-w-[480px] mt-2 p-2.5 rounded-xl bg-red-950/60 border border-red-500/40 text-red-300 text-xs flex items-center gap-2">
-          <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
+        <div className="w-full max-w-[480px] mt-2 p-2.5 rounded-xl bg-red-50 dark:bg-red-950/60 border border-red-300 dark:border-red-500/40 text-red-800 dark:text-red-300 text-xs flex items-center gap-2">
+          <AlertCircle className="w-4 h-4 text-red-600 dark:text-red-400 shrink-0" />
           <span>{exportProgress.error || 'Export failed. Please try again.'}</span>
         </div>
       )}

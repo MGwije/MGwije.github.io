@@ -382,19 +382,19 @@ export const MemeTemplateEditor: React.FC<MemeTemplateEditorProps> = ({
   return (
     <div className="w-full flex flex-col gap-5">
       {/* 1. TOP ORIGINAL POPULAR MEME TEMPLATES QUICK-PICK BAR */}
-      <div className="w-full flex flex-col gap-2.5 p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-amber-950/50 via-slate-900/95 to-emerald-950/35 border-2 border-amber-500/40 shadow-xl">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-amber-500/20 pb-2.5">
+      <div className="w-full flex flex-col gap-2.5 p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-amber-50 via-white to-emerald-50 dark:from-amber-950/50 dark:via-slate-900/95 dark:to-emerald-950/35 border-2 border-amber-300 dark:border-amber-500/40 shadow-md dark:shadow-xl">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-amber-200 dark:border-amber-500/20 pb-2.5">
           <div className="flex items-center gap-2.5">
             <span className="text-xl">🎨</span>
             <div>
-              <h2 className="text-xs sm:text-sm font-extrabold text-white tracking-wide flex items-center gap-2 flex-wrap">
+              <h2 className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white tracking-wide flex items-center gap-2 flex-wrap">
                 <span>POPULAR MEME TEMPLATE EDITOR</span>
-                <span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-extrabold">
+                <span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-500/40 font-extrabold">
                   <ShieldCheck className="w-3 h-3" />
                   <span>100% ORIGINAL • COPYRIGHT-FREE</span>
                 </span>
               </h2>
-              <p className="text-[11px] text-slate-300">
+              <p className="text-[11px] text-slate-600 dark:text-slate-300">
                 Edit our {ORIGINAL_MEME_TEMPLATES.length} original illustrated meme templates or drag &amp; drop your own blank template locally in-browser!
               </p>
             </div>
@@ -411,9 +411,9 @@ export const MemeTemplateEditor: React.FC<MemeTemplateEditorProps> = ({
             <button
               type="button"
               onClick={() => uploadInputRef.current?.click()}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-200 text-xs font-bold border border-amber-500/40 transition-all cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-amber-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-amber-900 dark:text-amber-200 text-xs font-bold border border-amber-300 dark:border-amber-500/40 transition-all cursor-pointer"
             >
-              <Upload className="w-3.5 h-3.5 text-amber-400" />
+              <Upload className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
               <span>Upload Your Own Template</span>
             </button>
             <button
@@ -439,19 +439,19 @@ export const MemeTemplateEditor: React.FC<MemeTemplateEditorProps> = ({
                 onClick={() => handleSelectTemplate(tpl, false)}
                 className={`group flex flex-col w-24 sm:w-28 shrink-0 rounded-xl overflow-hidden border transition-all cursor-pointer ${
                   isSelected
-                    ? 'bg-amber-950/60 border-amber-400 ring-2 ring-amber-400/50 scale-[1.03] shadow-lg'
-                    : 'bg-slate-900/90 border-slate-700/80 hover:border-amber-400/80 hover:bg-slate-800'
+                    ? 'bg-amber-100 dark:bg-amber-950/60 border-amber-500 dark:border-amber-400 ring-2 ring-amber-400/50 scale-[1.03] shadow-lg'
+                    : 'bg-slate-50 dark:bg-slate-900/90 border-slate-200 dark:border-slate-700/80 hover:border-amber-500 dark:hover:border-amber-400/80 hover:bg-amber-50 dark:hover:bg-slate-800'
                 }`}
                 title={tpl.name}
               >
-                <div className="w-full h-16 sm:h-20 bg-slate-950 flex items-center justify-center overflow-hidden p-1">
+                <div className="w-full h-16 sm:h-20 bg-slate-100 dark:bg-slate-950 flex items-center justify-center overflow-hidden p-1">
                   <img
                     src={tpl.url}
                     alt={tpl.name}
                     className="w-full h-full object-contain rounded group-hover:scale-105 transition-transform"
                   />
                 </div>
-                <span className="px-1.5 py-1 text-[10px] font-bold text-slate-200 group-hover:text-amber-300 truncate w-full text-center border-t border-slate-800">
+                <span className="px-1.5 py-1 text-[10px] font-bold text-slate-800 dark:text-slate-200 group-hover:text-amber-700 dark:group-hover:text-amber-300 truncate w-full text-center border-t border-slate-200 dark:border-slate-800">
                   {tpl.name}
                 </span>
               </button>
@@ -461,11 +461,11 @@ export const MemeTemplateEditor: React.FC<MemeTemplateEditorProps> = ({
           <button
             type="button"
             onClick={() => setIsGalleryOpen(true)}
-            className="flex flex-col items-center justify-center w-24 sm:w-28 shrink-0 rounded-xl border border-dashed border-amber-500/50 bg-amber-950/20 hover:bg-amber-950/40 text-amber-300 hover:text-amber-200 p-2 text-center transition-all cursor-pointer gap-1"
+            className="flex flex-col items-center justify-center w-24 sm:w-28 shrink-0 rounded-xl border border-dashed border-amber-400 dark:border-amber-500/50 bg-amber-50 dark:bg-amber-950/20 hover:bg-amber-100 dark:hover:bg-amber-950/40 text-amber-800 dark:text-amber-300 hover:text-amber-950 dark:hover:text-amber-200 p-2 text-center transition-all cursor-pointer gap-1"
           >
-            <LayoutGrid className="w-5 h-5 text-amber-400" />
+            <LayoutGrid className="w-5 h-5 text-amber-600 dark:text-amber-400" />
             <span className="text-[11px] font-extrabold leading-tight">+{remainingCount} More</span>
-            <span className="text-[9px] text-amber-400/80">All Originals</span>
+            <span className="text-[9px] text-amber-700 dark:text-amber-400/80">All Originals</span>
           </button>
         </div>
       </div>
@@ -546,36 +546,36 @@ export const MemeTemplateEditor: React.FC<MemeTemplateEditorProps> = ({
               type="button"
               onClick={() => handleExport('jpeg')}
               disabled={isExporting}
-              className="flex items-center justify-center gap-1.5 px-3 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 font-bold text-xs border border-slate-700 transition-all active:scale-95 cursor-pointer disabled:opacity-50"
+              className="flex items-center justify-center gap-1.5 px-3 py-3 rounded-xl bg-white hover:bg-slate-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-bold text-xs border border-slate-300 dark:border-slate-700 shadow-sm dark:shadow-none transition-all active:scale-95 cursor-pointer disabled:opacity-50"
             >
-              <Download className="w-3.5 h-3.5 text-amber-400" />
+              <Download className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
               <span>JPG</span>
             </button>
 
             <button
               type="button"
               onClick={handleCopyImage}
-              className="flex items-center justify-center gap-1.5 px-3 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 font-bold text-xs border border-slate-700 transition-all active:scale-95 cursor-pointer"
+              className="flex items-center justify-center gap-1.5 px-3 py-3 rounded-xl bg-white hover:bg-slate-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-bold text-xs border border-slate-300 dark:border-slate-700 shadow-sm dark:shadow-none transition-all active:scale-95 cursor-pointer"
             >
-              <Copy className="w-3.5 h-3.5 text-emerald-400" />
+              <Copy className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
               <span>Copy</span>
             </button>
           </div>
 
           {/* Local Upload Dropzone Strip & Reset */}
-          <div className="w-full flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-slate-900/70 border border-slate-800 text-xs text-slate-400">
+          <div className="w-full flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400 shadow-sm dark:shadow-none">
             <button
               type="button"
               onClick={() => uploadInputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 text-slate-300 hover:text-amber-300 font-semibold cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-slate-700 dark:text-slate-300 hover:text-amber-700 dark:hover:text-amber-300 font-semibold cursor-pointer"
             >
-              <Upload className="w-3.5 h-3.5 text-amber-400" />
+              <Upload className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
               <span>Have your own image? Click or drop it onto the canvas (100% local)</span>
             </button>
             <button
               type="button"
               onClick={handleResetLayout}
-              className="inline-flex items-center gap-1 text-amber-400 hover:text-amber-300 font-semibold cursor-pointer"
+              className="inline-flex items-center gap-1 text-amber-700 dark:text-amber-400 hover:text-amber-900 dark:hover:text-amber-300 font-semibold cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset Layout</span>
@@ -584,12 +584,12 @@ export const MemeTemplateEditor: React.FC<MemeTemplateEditorProps> = ({
         </div>
 
         {/* RIGHT COLUMN: MULTI-BOX TEXT EDITOR & STYLE CONTROLS */}
-        <div className="lg:col-span-6 flex flex-col gap-4 p-5 rounded-2xl bg-slate-800/80 border border-slate-700/80 backdrop-blur-md shadow-xl">
+        <div className="lg:col-span-6 flex flex-col gap-4 p-5 rounded-2xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 backdrop-blur-md shadow-md dark:shadow-xl">
           {/* Panel Header */}
-          <div className="flex items-center justify-between gap-2 border-b border-slate-700/60 pb-3">
+          <div className="flex items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-700/60 pb-3">
             <div className="flex items-center gap-2">
-              <Type className="w-4 h-4 text-amber-400" />
-              <h3 className="font-bold text-slate-100 text-sm tracking-wide">
+              <Type className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+              <h3 className="font-bold text-slate-900 dark:text-slate-100 text-sm tracking-wide">
                 Edit Meme Text Boxes ({boxes.length})
               </h3>
             </div>
@@ -614,12 +614,12 @@ export const MemeTemplateEditor: React.FC<MemeTemplateEditorProps> = ({
                   onClick={() => setSelectedBoxId(box.id)}
                   className={`flex flex-col gap-1.5 p-2.5 rounded-xl border transition-all cursor-pointer ${
                     isSelected
-                      ? 'bg-amber-950/30 border-amber-400 ring-1 ring-amber-400/40'
-                      : 'bg-slate-900/75 border-slate-700/70 hover:border-slate-500'
+                      ? 'bg-amber-50 dark:bg-amber-950/30 border-amber-500 dark:border-amber-400 ring-1 ring-amber-400/40'
+                      : 'bg-slate-50 dark:bg-slate-900/75 border-slate-200 dark:border-slate-700/70 hover:border-slate-400 dark:hover:border-slate-500'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">
+                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-300">
                       Text #{index + 1} {isSelected && '• Selected'}
                     </span>
                     <div className="flex items-center gap-1">
@@ -630,7 +630,7 @@ export const MemeTemplateEditor: React.FC<MemeTemplateEditorProps> = ({
                           handleDuplicateBox(box.id);
                         }}
                         title="Duplicate text box"
-                        className="p-1 rounded hover:bg-slate-700 text-slate-400 hover:text-white transition-colors cursor-pointer"
+                        className="p-1 rounded hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
                       >
                         <CopyPlus className="w-3.5 h-3.5" />
                       </button>
@@ -642,7 +642,7 @@ export const MemeTemplateEditor: React.FC<MemeTemplateEditorProps> = ({
                             handleDeleteBox(box.id);
                           }}
                           title="Delete text box"
-                          className="p-1 rounded hover:bg-red-950 text-slate-400 hover:text-red-400 transition-colors cursor-pointer"
+                          className="p-1 rounded hover:bg-red-100 dark:hover:bg-red-950 text-slate-500 dark:text-slate-400 hover:text-red-600 dark:hover:text-red-400 transition-colors cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -655,7 +655,7 @@ export const MemeTemplateEditor: React.FC<MemeTemplateEditorProps> = ({
                     onFocus={() => setSelectedBoxId(box.id)}
                     onChange={(e) => updateBox(box.id, 'text', e.target.value)}
                     placeholder={`Enter Text #${index + 1}...`}
-                    className="w-full px-3 py-2 text-xs sm:text-sm font-bold bg-slate-950 text-white rounded-lg border border-slate-700 focus:border-amber-400 outline-none resize-none"
+                    className="w-full px-3 py-2 text-xs sm:text-sm font-bold bg-white dark:bg-slate-950 text-slate-900 dark:text-white rounded-lg border border-slate-300 dark:border-slate-700 focus:border-amber-500 dark:focus:border-amber-400 outline-none resize-none placeholder-slate-400 dark:placeholder-slate-500"
                   />
                 </div>
               );
@@ -664,10 +664,10 @@ export const MemeTemplateEditor: React.FC<MemeTemplateEditorProps> = ({
 
           {/* Selected Box Styling Controls */}
           {selectedBox && (
-            <div className="flex flex-col gap-3.5 pt-3 border-t border-slate-700/70">
+            <div className="flex flex-col gap-3.5 pt-3 border-t border-slate-200 dark:border-slate-700/70">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-extrabold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                <span className="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
                   <span>Style for Selected Box</span>
                 </span>
                 <div className="flex items-center gap-1.5">
@@ -677,7 +677,7 @@ export const MemeTemplateEditor: React.FC<MemeTemplateEditorProps> = ({
                     className={`px-2 py-1 rounded text-[11px] font-bold cursor-pointer ${
                       selectedBox.uppercase
                         ? 'bg-amber-500 text-slate-950'
-                        : 'bg-slate-900 text-slate-400 hover:text-white'
+                        : 'bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-transparent'
                     }`}
                   >
                     ALL CAPS
@@ -688,7 +688,7 @@ export const MemeTemplateEditor: React.FC<MemeTemplateEditorProps> = ({
                     className={`px-2 py-1 rounded text-[11px] font-bold cursor-pointer ${
                       selectedBox.shadow
                         ? 'bg-purple-600 text-white'
-                        : 'bg-slate-900 text-slate-400 hover:text-white'
+                        : 'bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-transparent'
                     }`}
                   >
                     Shadow
@@ -699,11 +699,11 @@ export const MemeTemplateEditor: React.FC<MemeTemplateEditorProps> = ({
               {/* Font & Alignment Row */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="flex flex-col gap-1">
-                  <label className="text-[11px] font-bold uppercase text-slate-400">Font Family</label>
+                  <label className="text-[11px] font-bold uppercase text-slate-600 dark:text-slate-400">Font Family</label>
                   <select
                     value={selectedBox.fontFamily}
                     onChange={(e) => updateBox(selectedBox.id, 'fontFamily', e.target.value)}
-                    className="px-2.5 py-1.5 text-xs bg-slate-900 text-white rounded-lg border border-slate-700 outline-none"
+                    className="px-2.5 py-1.5 text-xs bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white rounded-lg border border-slate-300 dark:border-slate-700 outline-none"
                   >
                     {FONT_OPTIONS.map((f) => (
                       <option key={f.id} value={f.id}>
@@ -714,8 +714,8 @@ export const MemeTemplateEditor: React.FC<MemeTemplateEditorProps> = ({
                 </div>
 
                 <div className="flex flex-col gap-1">
-                  <label className="text-[11px] font-bold uppercase text-slate-400">Text Align</label>
-                  <div className="grid grid-cols-3 gap-1 bg-slate-900 p-1 rounded-lg border border-slate-700">
+                  <label className="text-[11px] font-bold uppercase text-slate-600 dark:text-slate-400">Text Align</label>
+                  <div className="grid grid-cols-3 gap-1 bg-slate-100 dark:bg-slate-900 p-1 rounded-lg border border-slate-300 dark:border-slate-700">
                     {(
                       [
                         { id: 'left', icon: AlignLeft },
@@ -730,7 +730,7 @@ export const MemeTemplateEditor: React.FC<MemeTemplateEditorProps> = ({
                         className={`flex items-center justify-center py-1 rounded cursor-pointer ${
                           selectedBox.align === id
                             ? 'bg-amber-500 text-slate-950'
-                            : 'text-slate-400 hover:text-white'
+                            : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                         }`}
                       >
                         <Icon className="w-3.5 h-3.5" />
@@ -743,13 +743,13 @@ export const MemeTemplateEditor: React.FC<MemeTemplateEditorProps> = ({
               {/* Colors Row */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[11px] font-bold uppercase text-slate-400">Text Color</label>
+                  <label className="text-[11px] font-bold uppercase text-slate-600 dark:text-slate-400">Text Color</label>
                   <div className="flex items-center gap-1.5 flex-wrap">
                     <input
                       type="color"
                       value={selectedBox.color}
                       onChange={(e) => updateBox(selectedBox.id, 'color', e.target.value)}
-                      className="w-7 h-7 rounded border border-slate-600 bg-transparent cursor-pointer"
+                      className="w-7 h-7 rounded border border-slate-300 dark:border-slate-600 bg-transparent cursor-pointer"
                     />
                     {COLOR_SWATCHES.map((hex) => (
                       <button
@@ -759,8 +759,8 @@ export const MemeTemplateEditor: React.FC<MemeTemplateEditorProps> = ({
                         style={{ backgroundColor: hex }}
                         className={`w-6 h-6 rounded-full border-2 cursor-pointer transition-transform hover:scale-110 ${
                           selectedBox.color.toLowerCase() === hex.toLowerCase()
-                            ? 'border-amber-400 scale-110'
-                            : 'border-slate-600'
+                            ? 'border-amber-500 dark:border-amber-400 scale-110'
+                            : 'border-slate-300 dark:border-slate-600'
                         }`}
                         title={hex}
                       />
@@ -769,7 +769,7 @@ export const MemeTemplateEditor: React.FC<MemeTemplateEditorProps> = ({
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[11px] font-bold uppercase text-slate-400">
+                  <label className="text-[11px] font-bold uppercase text-slate-600 dark:text-slate-400">
                     Outline Color &amp; Width ({selectedBox.strokeWidth}px)
                   </label>
                   <div className="flex items-center gap-2">
@@ -777,7 +777,7 @@ export const MemeTemplateEditor: React.FC<MemeTemplateEditorProps> = ({
                       type="color"
                       value={selectedBox.strokeColor}
                       onChange={(e) => updateBox(selectedBox.id, 'strokeColor', e.target.value)}
-                      className="w-7 h-7 rounded border border-slate-600 bg-transparent cursor-pointer shrink-0"
+                      className="w-7 h-7 rounded border border-slate-300 dark:border-slate-600 bg-transparent cursor-pointer shrink-0"
                     />
                     <input
                       type="range"
@@ -786,7 +786,7 @@ export const MemeTemplateEditor: React.FC<MemeTemplateEditorProps> = ({
                       step={1}
                       value={selectedBox.strokeWidth}
                       onChange={(e) => updateBox(selectedBox.id, 'strokeWidth', Number(e.target.value))}
-                      className="flex-1 h-2 bg-slate-900 rounded-lg appearance-none cursor-pointer accent-amber-500"
+                      className="flex-1 h-2 bg-slate-200 dark:bg-slate-900 rounded-lg appearance-none cursor-pointer accent-amber-500"
                     />
                   </div>
                 </div>
@@ -795,7 +795,7 @@ export const MemeTemplateEditor: React.FC<MemeTemplateEditorProps> = ({
               {/* Size, Width, Rotation Sliders */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="flex flex-col gap-1">
-                  <div className="flex justify-between text-[11px] font-bold uppercase text-slate-400">
+                  <div className="flex justify-between text-[11px] font-bold uppercase text-slate-600 dark:text-slate-400">
                     <span>Font Size</span>
                     <span>{selectedBox.fontSize}px</span>
                   </div>
@@ -806,12 +806,12 @@ export const MemeTemplateEditor: React.FC<MemeTemplateEditorProps> = ({
                     step={2}
                     value={selectedBox.fontSize}
                     onChange={(e) => updateBox(selectedBox.id, 'fontSize', Number(e.target.value))}
-                    className="h-2 bg-slate-900 rounded-lg appearance-none cursor-pointer accent-amber-500"
+                    className="h-2 bg-slate-200 dark:bg-slate-900 rounded-lg appearance-none cursor-pointer accent-amber-500"
                   />
                 </div>
 
                 <div className="flex flex-col gap-1">
-                  <div className="flex justify-between text-[11px] font-bold uppercase text-slate-400">
+                  <div className="flex justify-between text-[11px] font-bold uppercase text-slate-600 dark:text-slate-400">
                     <span>Box Width</span>
                     <span>{Math.round(selectedBox.width * 100)}%</span>
                   </div>
@@ -822,12 +822,12 @@ export const MemeTemplateEditor: React.FC<MemeTemplateEditorProps> = ({
                     step={0.02}
                     value={selectedBox.width}
                     onChange={(e) => updateBox(selectedBox.id, 'width', Number(e.target.value))}
-                    className="h-2 bg-slate-900 rounded-lg appearance-none cursor-pointer accent-amber-500"
+                    className="h-2 bg-slate-200 dark:bg-slate-900 rounded-lg appearance-none cursor-pointer accent-amber-500"
                   />
                 </div>
 
                 <div className="flex flex-col gap-1">
-                  <div className="flex justify-between text-[11px] font-bold uppercase text-slate-400">
+                  <div className="flex justify-between text-[11px] font-bold uppercase text-slate-600 dark:text-slate-400">
                     <span>Rotate</span>
                     <span>{selectedBox.rotation}°</span>
                   </div>
@@ -838,14 +838,14 @@ export const MemeTemplateEditor: React.FC<MemeTemplateEditorProps> = ({
                     step={1}
                     value={selectedBox.rotation}
                     onChange={(e) => updateBox(selectedBox.id, 'rotation', Number(e.target.value))}
-                    className="h-2 bg-slate-900 rounded-lg appearance-none cursor-pointer accent-amber-500"
+                    className="h-2 bg-slate-200 dark:bg-slate-900 rounded-lg appearance-none cursor-pointer accent-amber-500"
                   />
                 </div>
               </div>
 
               {/* Background Pill Options */}
               <div className="flex items-center justify-between gap-2 flex-wrap pt-1">
-                <span className="text-[11px] font-bold uppercase text-slate-400">Text Backdrop:</span>
+                <span className="text-[11px] font-bold uppercase text-slate-600 dark:text-slate-400">Text Backdrop:</span>
                 <div className="flex items-center gap-1.5 flex-wrap">
                   {(
                     [
@@ -862,7 +862,7 @@ export const MemeTemplateEditor: React.FC<MemeTemplateEditorProps> = ({
                       className={`px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer transition-colors ${
                         selectedBox.bgColor === bg.id
                           ? 'bg-amber-500 text-slate-950'
-                          : 'bg-slate-900 text-slate-400 hover:text-white'
+                          : 'bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-transparent'
                       }`}
                     >
                       {bg.label}

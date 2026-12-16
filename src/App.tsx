@@ -58,7 +58,7 @@ const DmcaPage = lazy(() =>
 );
 
 const WorkspaceFallback = () => (
-  <div className="w-full max-w-6xl mx-auto py-16 flex items-center justify-center text-xs text-slate-400">
+  <div className="w-full max-w-6xl mx-auto py-16 flex items-center justify-center text-xs text-slate-600 dark:text-slate-400">
     Loading...
   </div>
 );
@@ -83,7 +83,17 @@ function withBasePath(route: string): string {
 }
 
 export const App: React.FC = () => {
-  const [isDark, setIsDark] = useState<boolean>(true);
+  const [isDark, setIsDark] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return true;
+    try {
+      const saved = window.localStorage.getItem('memeloop_theme');
+      if (saved === 'light') return false;
+      if (saved === 'dark') return true;
+    } catch {
+      // Ignore storage errors
+    }
+    return true;
+  });
   const [currentPath, setCurrentPath] = useState<string>(() =>
     typeof window !== 'undefined' ? normalizePath(window.location.pathname) : '/'
   );
@@ -167,7 +177,15 @@ export const App: React.FC = () => {
   };
 
   const handleToggleTheme = () => {
-    setIsDark(!isDark);
+    setIsDark((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem('memeloop_theme', next ? 'dark' : 'light');
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
   };
 
   const handleGenerate = (promptText: string) => {
@@ -294,23 +312,23 @@ export const App: React.FC = () => {
         ) : (
           <>
             {/* Compact Semantic H1 + Mode Selector Navigation */}
-            <div className="w-full max-w-6xl mx-auto flex flex-col gap-3 border-b border-slate-700/60 pb-3">
+            <div className="w-full max-w-6xl mx-auto flex flex-col gap-3 border-b border-slate-200 dark:border-slate-700/60 pb-3">
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
-                <h1 className="text-base sm:text-lg font-extrabold tracking-tight text-white">
+                <h1 className="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">
                   {studioMode === 'templates'
                     ? 'Free Online Meme Maker & Original Template Editor'
                     : studioMode === 'animated'
                     ? '30 FPS Animated Meme GIF & Video Loop Generator'
                     : 'Social Meme Post Card Maker — Tweet, Reddit & News'}
                 </h1>
-                <p className="text-[11px] sm:text-xs text-slate-400">
+                <p className="text-[11px] sm:text-xs text-slate-600 dark:text-slate-400">
                   100% Free • Zero Watermarks • No Sign-Up • Processed Locally in Browser
                 </p>
               </div>
 
               <nav
                 aria-label="Studio workspace switcher"
-                className="flex flex-wrap items-center gap-1.5 bg-slate-900/90 p-1.5 rounded-xl border border-slate-700/80 shadow-md self-start"
+                className="flex flex-wrap items-center gap-1.5 bg-white dark:bg-slate-900/90 p-1.5 rounded-xl border border-slate-200 dark:border-slate-700/80 shadow-sm dark:shadow-md self-start"
               >
                 <button
                   type="button"
@@ -318,7 +336,7 @@ export const App: React.FC = () => {
                   className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-extrabold transition-all cursor-pointer ${
                     studioMode === 'templates'
                       ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 shadow-md'
-                      : 'text-amber-300/90 hover:text-amber-200 hover:bg-amber-950/40'
+                      : 'text-amber-700 dark:text-amber-300/90 hover:text-amber-900 dark:hover:text-amber-200 hover:bg-amber-50 dark:hover:bg-amber-950/40'
                   }`}
                 >
                   <LayoutGrid className="w-4 h-4" />
@@ -331,7 +349,7 @@ export const App: React.FC = () => {
                   className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                     studioMode === 'animated'
                       ? 'bg-purple-600 text-white shadow-md'
-                      : 'text-slate-400 hover:text-white hover:bg-slate-800'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
                   }`}
                 >
                   <Film className="w-4 h-4" />
@@ -344,10 +362,10 @@ export const App: React.FC = () => {
                   className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                     studioMode === 'post'
                       ? 'bg-emerald-600 text-white shadow-md'
-                      : 'text-slate-400 hover:text-white hover:bg-slate-800'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
                   }`}
                 >
-                  <Share2 className="w-4 h-4 text-emerald-300" />
+                  <Share2 className={`w-4 h-4 ${studioMode === 'post' ? 'text-white' : 'text-emerald-600 dark:text-emerald-300'}`} />
                   <span>📸 Meme Post Studio (Social Cards)</span>
                 </button>
               </nav>
@@ -366,25 +384,25 @@ export const App: React.FC = () => {
 
             {/* Character Selection Bar (Animated Video Generator Only) */}
             {studioMode === 'animated' && (
-              <div className="w-full max-w-5xl mx-auto flex flex-col gap-2.5 p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-purple-950/70 via-slate-900/95 to-pink-950/70 border-2 border-purple-500/40 shadow-xl">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 border-b border-purple-500/20 pb-2">
+              <div className="w-full max-w-5xl mx-auto flex flex-col gap-2.5 p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-purple-50 via-white to-pink-50 dark:from-purple-950/70 dark:via-slate-900/95 dark:to-pink-950/70 border-2 border-purple-200 dark:border-purple-500/40 shadow-md dark:shadow-xl">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 border-b border-purple-200 dark:border-purple-500/20 pb-2">
                   <div className="flex items-center gap-2">
                     <span className="text-xl">🎭</span>
                     <div>
-                      <h3 className="text-xs sm:text-sm font-extrabold text-white tracking-wide flex items-center gap-2">
+                      <h3 className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white tracking-wide flex items-center gap-2 flex-wrap">
                         <span>CHOOSE MOVING CHARACTER RIG</span>
                         <span className="text-[10px] px-2 py-0.5 rounded-full bg-gradient-to-r from-pink-500 to-purple-500 text-white font-extrabold animate-pulse">
                           6 PROCEDURAL MODELS
                         </span>
                       </h3>
-                      <p className="text-[11px] text-slate-300">
+                      <p className="text-[11px] text-slate-600 dark:text-slate-300">
                         Click any character to apply instant 30 FPS procedural dance loops with realistic faces &amp; animations!
                       </p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-1.5 self-start sm:self-auto text-[11px] font-bold text-purple-200 bg-purple-900/50 px-3 py-1 rounded-lg border border-purple-500/40">
-                    <span className="text-purple-400">Current:</span>
-                    <span className="text-white capitalize font-black">
+                  <div className="flex items-center gap-1.5 self-start sm:self-auto text-[11px] font-bold text-purple-800 dark:text-purple-200 bg-purple-100 dark:bg-purple-900/50 px-3 py-1 rounded-lg border border-purple-200 dark:border-purple-500/40">
+                    <span className="text-purple-600 dark:text-purple-400">Current:</span>
+                    <span className="text-purple-950 dark:text-white capitalize font-black">
                       {currentConfig.subjectType === 'skeleton'
                         ? `${currentConfig.skeletonConfig?.archetype || 'skeleton'} rig`
                         : currentConfig.subjectType === 'image'
@@ -413,13 +431,13 @@ export const App: React.FC = () => {
                         onClick={() => handleSelectCharacter(char.id as CharacterArchetype)}
                         className={`flex flex-col items-center justify-center p-2 rounded-xl text-center transition-all cursor-pointer ${
                           isSelected
-                            ? 'bg-gradient-to-b from-purple-600 via-pink-600 to-purple-700 text-white font-extrabold shadow-lg shadow-purple-950 scale-105 border-2 border-white'
-                            : 'bg-slate-800/90 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700 hover:border-purple-400'
+                            ? 'bg-gradient-to-b from-purple-600 via-pink-600 to-purple-700 text-white font-extrabold shadow-lg shadow-purple-500/30 dark:shadow-purple-950 scale-105 border-2 border-purple-200 dark:border-white'
+                            : 'bg-slate-50 dark:bg-slate-800/90 hover:bg-purple-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 hover:text-purple-900 dark:hover:text-white border border-slate-200 dark:border-slate-700 hover:border-purple-400'
                         }`}
                       >
                         <span className="text-2xl mb-0.5">{char.icon}</span>
                         <span className="text-xs font-bold leading-tight">{char.label}</span>
-                        <span className="text-[9px] text-slate-400 font-normal truncate hidden sm:inline">{char.desc}</span>
+                        <span className={`text-[9px] font-normal truncate hidden sm:inline ${isSelected ? 'text-purple-100' : 'text-slate-500 dark:text-slate-400'}`}>{char.desc}</span>
                       </button>
                     );
                   })}
@@ -429,13 +447,13 @@ export const App: React.FC = () => {
                     onClick={() => setCurrentConfig({ ...currentConfig, subjectType: 'emoji' })}
                     className={`flex flex-col items-center justify-center p-2 rounded-xl text-center transition-all cursor-pointer ${
                       currentConfig.subjectType === 'emoji'
-                        ? 'bg-gradient-to-b from-purple-600 via-pink-600 to-purple-700 text-white font-extrabold shadow-lg border-2 border-white'
-                        : 'bg-slate-800/90 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700 hover:border-purple-400'
+                        ? 'bg-gradient-to-b from-purple-600 via-pink-600 to-purple-700 text-white font-extrabold shadow-lg border-2 border-purple-200 dark:border-white'
+                        : 'bg-slate-50 dark:bg-slate-800/90 hover:bg-purple-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 hover:text-purple-900 dark:hover:text-white border border-slate-200 dark:border-slate-700 hover:border-purple-400'
                     }`}
                   >
                     <span className="text-2xl mb-0.5">🌟</span>
                     <span className="text-xs font-bold leading-tight">1,350+ Emojis</span>
-                    <span className="text-[9px] text-slate-400 font-normal truncate hidden sm:inline">Keyboard</span>
+                    <span className={`text-[9px] font-normal truncate hidden sm:inline ${currentConfig.subjectType === 'emoji' ? 'text-purple-100' : 'text-slate-500 dark:text-slate-400'}`}>Keyboard</span>
                   </button>
 
                   <button
@@ -443,13 +461,13 @@ export const App: React.FC = () => {
                     onClick={() => setCurrentConfig({ ...currentConfig, subjectType: 'image' })}
                     className={`flex flex-col items-center justify-center p-2 rounded-xl text-center transition-all cursor-pointer ${
                       currentConfig.subjectType === 'image'
-                        ? 'bg-gradient-to-b from-purple-600 via-pink-600 to-purple-700 text-white font-extrabold shadow-lg border-2 border-white'
-                        : 'bg-slate-800/90 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700 hover:border-purple-400'
+                        ? 'bg-gradient-to-b from-purple-600 via-pink-600 to-purple-700 text-white font-extrabold shadow-lg border-2 border-purple-200 dark:border-white'
+                        : 'bg-slate-50 dark:bg-slate-800/90 hover:bg-purple-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 hover:text-purple-900 dark:hover:text-white border border-slate-200 dark:border-slate-700 hover:border-purple-400'
                     }`}
                   >
                     <span className="text-2xl mb-0.5">🖼️</span>
                     <span className="text-xs font-bold leading-tight">Photo</span>
-                    <span className="text-[9px] text-slate-400 font-normal truncate hidden sm:inline">Upload Image</span>
+                    <span className={`text-[9px] font-normal truncate hidden sm:inline ${currentConfig.subjectType === 'image' ? 'text-purple-100' : 'text-slate-500 dark:text-slate-400'}`}>Upload Image</span>
                   </button>
                 </div>
               </div>
@@ -510,7 +528,7 @@ export const App: React.FC = () => {
       </main>
 
       {/* Footer with Crawlable Dedicated Page Links (About Us, Privacy Policy, Contact Us, Terms, DMCA) */}
-      <footer className="border-t border-slate-800/80 bg-slate-950/80 py-8 mt-12 text-xs text-slate-400">
+      <footer className="border-t border-slate-200 dark:border-slate-800/80 bg-white dark:bg-slate-950/80 py-8 mt-12 text-xs text-slate-600 dark:text-slate-400 transition-colors">
         <div className="max-w-7xl mx-auto px-4 flex flex-col gap-5">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <a
@@ -521,19 +539,19 @@ export const App: React.FC = () => {
               }}
               className="flex items-center gap-2.5 hover:opacity-90 transition-opacity"
             >
-              <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-purple-600 via-pink-500 to-amber-400 p-[1.5px] shadow-md shadow-purple-950">
-                <div className="w-full h-full bg-slate-950 rounded-[5.5px] flex items-center justify-center text-xs">
+              <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-purple-600 via-pink-500 to-amber-400 p-[1.5px] shadow-md shadow-purple-500/20 dark:shadow-purple-950">
+                <div className="w-full h-full bg-white dark:bg-slate-950 rounded-[5.5px] flex items-center justify-center text-xs">
                   ⚡
                 </div>
               </div>
               <div>
-                <span className="font-extrabold text-white text-sm tracking-tight">MemeLoop Studio</span>
-                <span className="text-slate-500 mx-1.5">•</span>
-                <span className="text-slate-400 text-xs">Free Meme Templates &amp; Animated GIF Maker</span>
+                <span className="font-extrabold text-slate-900 dark:text-white text-sm tracking-tight">MemeLoop Studio</span>
+                <span className="text-slate-400 dark:text-slate-500 mx-1.5">•</span>
+                <span className="text-slate-600 dark:text-slate-400 text-xs">Free Meme Templates &amp; Animated GIF Maker</span>
               </div>
             </a>
 
-            <nav aria-label="Footer navigation" className="flex flex-wrap items-center justify-center gap-4 text-xs font-semibold text-slate-300">
+            <nav aria-label="Footer navigation" className="flex flex-wrap items-center justify-center gap-4 text-xs font-semibold text-slate-700 dark:text-slate-300">
               <a
                 href={withBasePath('/about')}
                 onClick={(e) => {
@@ -541,12 +559,12 @@ export const App: React.FC = () => {
                   navigateTo('/about');
                 }}
                 className={`transition-colors ${
-                  currentPath === '/about' ? 'text-purple-400 font-bold' : 'hover:text-purple-400'
+                  currentPath === '/about' ? 'text-purple-700 dark:text-purple-400 font-bold' : 'hover:text-purple-700 dark:hover:text-purple-400'
                 }`}
               >
                 About Us
               </a>
-              <span className="text-slate-600">•</span>
+              <span className="text-slate-300 dark:text-slate-600">•</span>
               <a
                 href={withBasePath('/privacy-policy')}
                 onClick={(e) => {
@@ -554,12 +572,12 @@ export const App: React.FC = () => {
                   navigateTo('/privacy-policy');
                 }}
                 className={`transition-colors ${
-                  currentPath === '/privacy-policy' ? 'text-purple-400 font-bold' : 'hover:text-purple-400'
+                  currentPath === '/privacy-policy' ? 'text-purple-700 dark:text-purple-400 font-bold' : 'hover:text-purple-700 dark:hover:text-purple-400'
                 }`}
               >
                 Privacy Policy
               </a>
-              <span className="text-slate-600">•</span>
+              <span className="text-slate-300 dark:text-slate-600">•</span>
               <a
                 href={withBasePath('/contact')}
                 onClick={(e) => {
@@ -567,12 +585,12 @@ export const App: React.FC = () => {
                   navigateTo('/contact');
                 }}
                 className={`transition-colors ${
-                  currentPath === '/contact' ? 'text-purple-400 font-bold' : 'hover:text-purple-400'
+                  currentPath === '/contact' ? 'text-purple-700 dark:text-purple-400 font-bold' : 'hover:text-purple-700 dark:hover:text-purple-400'
                 }`}
               >
                 Contact Us
               </a>
-              <span className="text-slate-600">•</span>
+              <span className="text-slate-300 dark:text-slate-600">•</span>
               <a
                 href={withBasePath('/terms')}
                 onClick={(e) => {
@@ -580,12 +598,12 @@ export const App: React.FC = () => {
                   navigateTo('/terms');
                 }}
                 className={`transition-colors ${
-                  currentPath === '/terms' ? 'text-purple-400 font-bold' : 'hover:text-purple-400'
+                  currentPath === '/terms' ? 'text-purple-700 dark:text-purple-400 font-bold' : 'hover:text-purple-700 dark:hover:text-purple-400'
                 }`}
               >
                 Terms of Service
               </a>
-              <span className="text-slate-600">•</span>
+              <span className="text-slate-300 dark:text-slate-600">•</span>
               <a
                 href={withBasePath('/dmca')}
                 onClick={(e) => {
@@ -593,7 +611,7 @@ export const App: React.FC = () => {
                   navigateTo('/dmca');
                 }}
                 className={`transition-colors ${
-                  currentPath === '/dmca' ? 'text-emerald-400 font-bold' : 'hover:text-emerald-400'
+                  currentPath === '/dmca' ? 'text-emerald-700 dark:text-emerald-400 font-bold' : 'hover:text-emerald-700 dark:hover:text-emerald-400'
                 }`}
               >
                 DMCA / Copyright
@@ -601,12 +619,12 @@ export const App: React.FC = () => {
             </nav>
           </div>
 
-          <div className="border-t border-slate-800/60 pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500">
+          <div className="border-t border-slate-200 dark:border-slate-800/60 pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500">
             <p>
               &copy; {new Date().getFullYear()} MemeLoop Studio. 100% Client-Side Local Processing • Powered by HTML5 Canvas.
             </p>
             <p className="flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400" />
               <span>100% Free &amp; Private • Zero Watermarks</span>
             </p>
           </div>
