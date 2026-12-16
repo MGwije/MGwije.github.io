@@ -69,7 +69,7 @@ const STATIC_ROUTES = [
     description:
       'Contact MemeLoop Studio for general feedback, original template requests, bug reports, privacy requests, or copyright inquiries.',
     h1: 'Contact Us — MemeLoop Studio',
-    body: 'Reach MemeLoop Studio anytime via our online contact form or by emailing algansiya@gmail.com for feedback, template requests, privacy inquiries, or copyright notices.',
+    body: 'Reach MemeLoop Studio anytime via our online contact form for feedback, template requests, privacy inquiries, or copyright notices.',
   },
   {
     slug: 'terms',
@@ -85,7 +85,7 @@ const STATIC_ROUTES = [
     description:
       'MemeLoop Studio DMCA & Copyright Notice: 100% original locally hosted artwork, zero server hosting of user uploads, and copyright takedown procedure.',
     h1: 'DMCA & Copyright Notice — MemeLoop Studio',
-    body: 'All built-in meme templates and character rigs in MemeLoop Studio are 100% original illustrations hosted locally. Contact algansiya@gmail.com for any copyright inquiries.',
+    body: 'All built-in meme templates and character rigs in MemeLoop Studio are 100% original illustrations hosted locally. Use our Contact Us page for any copyright inquiries.',
   },
 ];
 

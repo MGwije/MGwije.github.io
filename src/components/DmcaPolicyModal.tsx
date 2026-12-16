@@ -109,13 +109,13 @@ export const DmcaPolicyModal: React.FC<DmcaPolicyModalProps> = ({ isOpen, onClos
           <section className="p-3.5 rounded-xl bg-emerald-950/30 border border-emerald-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-emerald-200 font-semibold">
               <Mail className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span>Designated DMCA Contact:</span>
+              <span>Submit DMCA Notices via our Contact Us page:</span>
             </div>
             <a
-              href="mailto:algansiya@gmail.com?subject=DMCA%20Copyright%20Notice"
-              className="text-emerald-300 hover:text-emerald-200 font-mono font-bold underline"
+              href="/contact"
+              className="text-emerald-300 hover:text-emerald-200 font-bold underline"
             >
-              algansiya@gmail.com
+              Open Contact Form
             </a>
           </section>
 

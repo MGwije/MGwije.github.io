@@ -97,27 +97,18 @@ export const DmcaPage: React.FC<PageProps> = ({ onNavigate }) => {
         <section className="p-4 rounded-xl bg-emerald-950/30 border border-emerald-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-emerald-200 font-semibold">
             <Mail className="w-4 h-4 text-emerald-400 shrink-0" />
-            <span>Designated Copyright Contact:</span>
+            <span>Submit a Copyright or DMCA Notice:</span>
           </div>
-          <div className="flex items-center gap-3">
-            <a
-              href="mailto:algansiya@gmail.com?subject=DMCA%20Copyright%20Notice"
-              className="text-emerald-300 hover:text-emerald-200 font-mono font-bold underline"
-            >
-              algansiya@gmail.com
-            </a>
-            <span className="text-slate-600">•</span>
-            <a
-              href="/contact"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('/contact');
-              }}
-              className="text-purple-300 hover:text-purple-200 font-semibold underline"
-            >
-              Contact Form
-            </a>
-          </div>
+          <a
+            href="/contact"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/contact');
+            }}
+            className="inline-flex items-center justify-center px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors"
+          >
+            Open Contact Form
+          </a>
         </section>
       </div>
     </article>

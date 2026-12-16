@@ -9,14 +9,19 @@ import {
   Scale,
   MessageSquare,
   Loader2,
+  Sparkles,
+  RefreshCw,
 } from 'lucide-react';
 
 interface PageProps {
   onNavigate: (path: string) => void;
 }
 
-const ADMIN_EMAIL = 'algansiya@gmail.com';
-const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${ADMIN_EMAIL}`;
+// FormSubmit delivery target (replace with your opaque FormSubmit hash string after activation to hide even from JS source)
+const FORMSUBMIT_TARGET =
+  (import.meta as unknown as { env?: Record<string, string | undefined> }).env
+    ?.VITE_FORMSUBMIT_ID || 'algansiya@gmail.com';
+const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${FORMSUBMIT_TARGET}`;
 
 export const ContactUsPage: React.FC<PageProps> = ({ onNavigate }) => {
   const [name, setName] = useState('');
@@ -25,14 +30,8 @@ export const ContactUsPage: React.FC<PageProps> = ({ onNavigate }) => {
   const [message, setMessage] = useState('');
   const [honeypot, setHoneypot] = useState('');
   const [isSending, setIsSending] = useState(false);
-  const [submitMode, setSubmitMode] = useState<'idle' | 'sent' | 'fallback'>('idle');
+  const [submitStatus, setSubmitStatus] = useState<'idle' | 'sent' | 'error'>('idle');
   const [error, setError] = useState<string | null>(null);
-
-  const mailtoHref = `mailto:${ADMIN_EMAIL}?subject=${encodeURIComponent(
-    `[MemeLoop Studio] ${topic} — from ${name || 'Visitor'}`
-  )}&body=${encodeURIComponent(
-    `Name: ${name}\nEmail: ${email}\nTopic: ${topic}\n\n${message}`
-  )}`;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -40,7 +39,7 @@ export const ContactUsPage: React.FC<PageProps> = ({ onNavigate }) => {
 
     // Honeypot bot check
     if (honeypot.trim()) {
-      setSubmitMode('sent');
+      setSubmitStatus('sent');
       return;
     }
 
@@ -74,13 +73,14 @@ export const ContactUsPage: React.FC<PageProps> = ({ onNavigate }) => {
       });
 
       if (response.ok) {
-        setSubmitMode('sent');
+        setSubmitStatus('sent');
       } else {
-        setSubmitMode('fallback');
+        setSubmitStatus('error');
+        setError('Unable to send right now. Please try again in a moment.');
       }
     } catch {
-      // Graceful fallback to user's email app if offline or blocked by strict privacy extensions
-      setSubmitMode('fallback');
+      setSubmitStatus('error');
+      setError('Network error while sending your message. Please check your connection and try again.');
     } finally {
       setIsSending(false);
     }
@@ -118,7 +118,7 @@ export const ContactUsPage: React.FC<PageProps> = ({ onNavigate }) => {
               Contact Us
             </h1>
             <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
-              Questions, template requests, bug reports, privacy requests, or partnership inquiries
+              Questions, template requests, bug reports, privacy requests, or copyright inquiries
             </p>
           </div>
         </div>
@@ -128,55 +128,30 @@ export const ContactUsPage: React.FC<PageProps> = ({ onNavigate }) => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left: Interactive Contact Form */}
         <section className="lg:col-span-7 p-6 rounded-2xl bg-slate-900/80 border border-slate-800 shadow-lg">
-          {submitMode !== 'idle' ? (
+          {submitStatus === 'sent' ? (
             <div className="py-8 flex flex-col items-center text-center gap-3">
               <div className="w-12 h-12 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
                 <CheckCircle2 className="w-6 h-6" />
               </div>
-              <h2 className="text-lg font-extrabold text-white">
-                {submitMode === 'sent' ? 'Message Sent Successfully!' : 'Message Ready to Send'}
-              </h2>
+              <h2 className="text-lg font-extrabold text-white">Message Sent Successfully!</h2>
               <p className="text-xs sm:text-sm text-slate-300 max-w-md leading-relaxed">
-                {submitMode === 'sent' ? (
-                  <>
-                    Thank you, <strong>{name}</strong>! Your message regarding <strong>{topic}</strong> has
-                    been delivered to our inbox. We&apos;ll reply to <strong>{email}</strong> within 24–48 hours.
-                  </>
-                ) : (
-                  <>
-                    Thank you, <strong>{name}</strong>. We couldn&apos;t reach the mail relay from your
-                    browser — click below to send your message directly to{' '}
-                    <a
-                      href={`mailto:${ADMIN_EMAIL}`}
-                      className="text-purple-400 hover:text-purple-300 underline font-semibold"
-                    >
-                      {ADMIN_EMAIL}
-                    </a>
-                    .
-                  </>
-                )}
+                Thank you, <strong>{name}</strong>! Your message regarding <strong>{topic}</strong> has
+                been received by the MemeLoop Studio team. We&apos;ll reply to <strong>{email}</strong>{' '}
+                within 24–48 business hours.
               </p>
-              <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
-                {submitMode === 'fallback' && (
-                  <a
-                    href={mailtoHref}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white text-xs font-extrabold shadow-md transition-all"
-                  >
-                    <Mail className="w-4 h-4" />
-                    <span>Open in Email App</span>
-                  </a>
-                )}
+              <div className="pt-2">
                 <button
                   type="button"
                   onClick={() => {
-                    setSubmitMode('idle');
+                    setSubmitStatus('idle');
                     setName('');
                     setEmail('');
                     setMessage('');
                   }}
-                  className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 transition-colors cursor-pointer"
                 >
-                  Send Another Message
+                  <RefreshCw className="w-3.5 h-3.5" />
+                  <span>Send Another Message</span>
                 </button>
               </div>
             </div>
@@ -223,7 +198,7 @@ export const ContactUsPage: React.FC<PageProps> = ({ onNavigate }) => {
 
                 <div className="flex flex-col gap-1.5">
                   <label htmlFor="contact-email" className="text-xs font-bold text-slate-300">
-                    Email Address
+                    Your Email Address
                   </label>
                   <input
                     id="contact-email"
@@ -292,51 +267,45 @@ export const ContactUsPage: React.FC<PageProps> = ({ onNavigate }) => {
           )}
         </section>
 
-        {/* Right: Direct Email Channels & Helpful Policies */}
+        {/* Right: How We Can Help & Quick Policies (No Private Email Exposed) */}
         <aside className="lg:col-span-5 flex flex-col gap-4">
           <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 shadow-lg space-y-4">
             <h2 className="text-sm font-extrabold text-white border-b border-slate-800 pb-2.5">
-              Direct Email Contact
+              How We Can Help
             </h2>
 
             <div className="space-y-3 text-xs">
               <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1">
                 <span className="font-bold text-slate-200 flex items-center gap-1.5">
-                  <Mail className="w-3.5 h-3.5 text-purple-400" />
-                  General Support &amp; Feedback
+                  <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                  Template &amp; Feature Suggestions
                 </span>
-                <a
-                  href={`mailto:${ADMIN_EMAIL}`}
-                  className="text-purple-400 hover:text-purple-300 font-mono underline block"
-                >
-                  {ADMIN_EMAIL}
-                </a>
+                <p className="text-slate-400 leading-relaxed">
+                  Want a new original illustrated meme format or animated character action? Choose{' '}
+                  <strong>Template Request</strong> in the form and describe it.
+                </p>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1">
                 <span className="font-bold text-slate-200 flex items-center gap-1.5">
                   <Shield className="w-3.5 h-3.5 text-emerald-400" />
-                  Privacy Inquiries
+                  Privacy &amp; Data Inquiries
                 </span>
-                <a
-                  href={`mailto:${ADMIN_EMAIL}?subject=Privacy%20Inquiry`}
-                  className="text-emerald-400 hover:text-emerald-300 font-mono underline block"
-                >
-                  {ADMIN_EMAIL}
-                </a>
+                <p className="text-slate-400 leading-relaxed">
+                  Questions regarding GDPR, CCPA, or cookie preferences? Select{' '}
+                  <strong>Privacy Request</strong> and our team will respond within 24–48 hours.
+                </p>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1">
                 <span className="font-bold text-slate-200 flex items-center gap-1.5">
-                  <Scale className="w-3.5 h-3.5 text-amber-400" />
+                  <Scale className="w-3.5 h-3.5 text-purple-400" />
                   Copyright &amp; DMCA Notices
                 </span>
-                <a
-                  href={`mailto:${ADMIN_EMAIL}?subject=DMCA%20Copyright%20Notice`}
-                  className="text-amber-400 hover:text-amber-300 font-mono underline block"
-                >
-                  {ADMIN_EMAIL}
-                </a>
+                <p className="text-slate-400 leading-relaxed">
+                  For intellectual property or DMCA notices, choose <strong>Copyright / DMCA</strong> in
+                  the form and include all required details from our DMCA page.
+                </p>
               </div>
             </div>
           </div>
