@@ -74,7 +74,7 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Popular Copyright-Free Meme Templates */}
           <button
             onClick={onOpenTemplates}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-lg bg-amber-50 hover:bg-amber-100 dark:bg-gradient-to-r dark:from-amber-500/20 dark:to-orange-500/20 dark:hover:from-amber-500/30 dark:hover:to-orange-500/30 text-amber-900 dark:text-amber-200 border border-amber-300 dark:border-amber-500/40 hover:border-amber-500 dark:hover:border-amber-400 transition-all shadow-sm cursor-pointer whitespace-nowrap"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-lg bg-gradient-to-r from-amber-50 to-orange-50 hover:from-amber-100 hover:to-orange-100 dark:from-amber-500/20 dark:to-orange-500/20 dark:hover:from-amber-500/30 dark:hover:to-orange-500/30 text-amber-900 dark:text-amber-200 border border-amber-300 dark:border-amber-500/40 hover:border-amber-500 dark:hover:border-amber-400 transition-all shadow-sm cursor-pointer whitespace-nowrap"
             title="Edit Original Copyright-Free Popular Meme Templates"
           >
             <LayoutGrid className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
