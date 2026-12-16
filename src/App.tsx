@@ -8,6 +8,7 @@ import { DEFAULT_PRESETS } from './services/memePresets';
 import { DEFAULT_SKELETON_CONFIG, DEFAULT_APPEARANCE } from './services/characterRenderer';
 import { MemeGeneratorService } from './services/memeGenerator';
 import { getSavedMemes, deleteMemeFromStorage, SavedMemeItem } from './services/historyStorage';
+import { initAnalytics, trackPageView, trackEvent } from './services/analytics';
 import { Film, Share2, LayoutGrid } from 'lucide-react';
 
 // Lazy-loaded secondary workspaces & modals for fast Core Web Vitals
@@ -125,31 +126,35 @@ export const App: React.FC = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
-  // Load saved creations from localStorage on mount
+  // Load saved creations from localStorage & initialize GA4 analytics on mount
   useEffect(() => {
     setSavedMemes(getSavedMemes());
+    initAnalytics();
   }, []);
 
-  // Keep document title descriptive & SEO-aligned for every page and workspace
+  // Keep document title descriptive & track SPA page views in Google Analytics 4
   useEffect(() => {
+    let nextTitle =
+      'MemeLoop Studio — Free Online Meme Maker, Template Editor & Animated GIF Generator (No Watermark)';
     if (currentPath === '/privacy-policy') {
-      document.title = 'Privacy Policy — MemeLoop Studio';
+      nextTitle = 'Privacy Policy — MemeLoop Studio';
     } else if (currentPath === '/about') {
-      document.title = 'About Us — MemeLoop Studio';
+      nextTitle = 'About Us — MemeLoop Studio';
     } else if (currentPath === '/contact') {
-      document.title = 'Contact Us — MemeLoop Studio';
+      nextTitle = 'Contact Us — MemeLoop Studio';
     } else if (currentPath === '/terms') {
-      document.title = 'Terms of Service — MemeLoop Studio';
+      nextTitle = 'Terms of Service — MemeLoop Studio';
     } else if (currentPath === '/dmca') {
-      document.title = 'DMCA & Copyright Notice — MemeLoop Studio';
-    } else if (studioMode === 'templates') {
-      document.title =
-        'MemeLoop Studio — Free Online Meme Maker, Template Editor & Animated GIF Generator (No Watermark)';
+      nextTitle = 'DMCA & Copyright Notice — MemeLoop Studio';
     } else if (studioMode === 'animated') {
-      document.title = 'Animated Meme GIF & Video Loop Maker (30 FPS) — MemeLoop Studio';
-    } else {
-      document.title = 'Social Meme Post Card Maker (Tweet, Reddit, Breaking News) — MemeLoop Studio';
+      nextTitle = 'Animated Meme GIF & Video Loop Maker (30 FPS) — MemeLoop Studio';
+    } else if (studioMode === 'post') {
+      nextTitle = 'Social Meme Post Card Maker (Tweet, Reddit, Breaking News) — MemeLoop Studio';
     }
+    document.title = nextTitle;
+    const trackedPath =
+      currentPath === '/' && studioMode !== 'templates' ? `/${studioMode}` : currentPath;
+    trackPageView(trackedPath, nextTitle);
   }, [currentPath, studioMode]);
 
   const refreshSavedMemes = () => {
@@ -237,6 +242,11 @@ export const App: React.FC = () => {
     sizeBytes: number;
     format: 'gif' | 'webm' | 'png';
   }) => {
+    trackEvent('meme_export', {
+      format: result.format,
+      studio_mode: studioMode,
+      size_kb: Math.round(result.sizeBytes / 1024),
+    });
     setExportResult(result);
     setIsExportModalOpen(true);
   };

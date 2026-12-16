@@ -72,18 +72,23 @@ export const PrivacyPolicyPage: React.FC<PageProps> = ({ onNavigate }) => {
           </div>
         </section>
 
-        {/* 2. Advertising & Cookies */}
+        {/* 2. Advertising, Analytics & Cookies */}
         <section className="space-y-3">
           <h2 className="text-lg font-extrabold text-white flex items-center gap-2">
             <Cookie className="w-5 h-5 text-amber-400 shrink-0" />
-            <span>2. Advertising, Cookies &amp; Third-Party Vendors</span>
+            <span>2. Advertising, Analytics &amp; Cookies</span>
           </h2>
           <p>
-            To keep MemeLoop Studio completely free for everyone worldwide without subscriptions or paywalls,
-            we may display non-intrusive advertisements provided by third-party advertising partners,
-            including <strong>Google</strong>.
+            To keep MemeLoop Studio completely free and continuously improve our tools, we may use privacy-safe
+            aggregated usage analytics (such as <strong>Google Analytics</strong>) and display non-intrusive
+            advertisements provided by third-party advertising partners, including <strong>Google</strong>.
           </p>
           <ul className="list-disc pl-6 space-y-2 text-slate-300">
+            <li>
+              <strong>Usage Analytics:</strong> Aggregated, anonymous metrics (such as page visits, device type,
+              and which export format was used) help us understand site performance and improve popular features.
+              We never send your uploaded images or meme text to analytics services.
+            </li>
             <li>
               <strong>Third-Party Cookies:</strong> Third-party vendors, including Google, use cookies to
               serve relevant ads based on a visitor&apos;s prior visits to this website or other websites across
