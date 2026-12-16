@@ -203,10 +203,59 @@
         ]
       }
     </script>
+    <script>
+      try {
+        if (localStorage.getItem('memeloop_theme') === 'light') {
+          document.documentElement.setAttribute('data-initial-theme', 'light');
+        }
+      } catch (e) {}
+    </script>
+    <style>
+      html, body { background: #020617; color: #f1f5f9; margin: 0; }
+      html[data-initial-theme="light"], html[data-initial-theme="light"] body { background: #f1f5f9; color: #0f172a; }
+      .ml-boot { min-height: 100vh; font-family: Inter, system-ui, -apple-system, sans-serif; }
+      .ml-boot-hdr { height: 64px; border-bottom: 1px solid rgba(51, 65, 85, 0.6); background: rgba(15, 23, 42, 0.85); display: flex; align-items: center; }
+      html[data-initial-theme="light"] .ml-boot-hdr { border-bottom-color: #e2e8f0; background: rgba(255, 255, 255, 0.92); }
+      .ml-boot-in { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 12px; }
+      .ml-boot-logo { width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, #9333ea, #ec4899, #fbbf24); padding: 2px; box-sizing: border-box; flex-shrink: 0; }
+      .ml-boot-logo-in { width: 100%; height: 100%; border-radius: 10px; background: #020617; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+      html[data-initial-theme="light"] .ml-boot-logo-in { background: #ffffff; }
+      .ml-boot-brand { font-size: 20px; font-weight: 800; letter-spacing: -0.025em; color: #f8fafc; }
+      html[data-initial-theme="light"] .ml-boot-brand { color: #0f172a; }
+      .ml-boot-pill { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 8px; border-radius: 9999px; background: rgba(168, 85, 247, 0.2); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.3); }
+      html[data-initial-theme="light"] .ml-boot-pill { background: #f3e8ff; color: #7e22ce; border-color: #e9d5ff; }
+      .ml-boot-body { max-width: 1152px; margin: 28px auto; padding: 0 24px; display: flex; flex-direction: column; gap: 16px; }
+      .ml-boot-bar { height: 22px; width: 320px; max-width: 70%; border-radius: 8px; background: rgba(30, 41, 59, 0.7); }
+      .ml-boot-card { height: 150px; border-radius: 16px; background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(51, 65, 85, 0.6); }
+      .ml-boot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+      .ml-boot-panel { height: 360px; border-radius: 16px; background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(51, 65, 85, 0.5); }
+      html[data-initial-theme="light"] .ml-boot-bar { background: #e2e8f0; }
+      html[data-initial-theme="light"] .ml-boot-card, html[data-initial-theme="light"] .ml-boot-panel { background: #ffffff; border-color: #e2e8f0; }
+      @media (max-width: 900px) { .ml-boot-grid { grid-template-columns: 1fr; } }
+    </style>
   </head>
-  <body class="bg-slate-900 text-slate-100 antialiased selection:bg-purple-500 selection:text-white">
-    <!-- Semantic Pre-Rendered Content for Search Engines & Non-JS AI Crawlers (replaced cleanly by React on mount) -->
+  <body class="antialiased selection:bg-purple-500 selection:text-white">
     <div id="root">
+      <div class="ml-boot" aria-busy="true" aria-label="Loading MemeLoop Studio">
+        <div class="ml-boot-hdr">
+          <div class="ml-boot-in">
+            <div class="ml-boot-logo"><div class="ml-boot-logo-in">⚡</div></div>
+            <span class="ml-boot-brand">MemeLoop</span>
+            <span class="ml-boot-pill">Studio</span>
+          </div>
+        </div>
+        <div class="ml-boot-body">
+          <div class="ml-boot-bar"></div>
+          <div class="ml-boot-card"></div>
+          <div class="ml-boot-grid">
+            <div class="ml-boot-panel"></div>
+            <div class="ml-boot-panel"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Semantic Fallback for Non-JS Crawlers & Visitors without JavaScript -->
+    <noscript>
       <main style="max-width:960px;margin:0 auto;padding:32px 20px;font-family:Inter,system-ui,sans-serif;color:#e2e8f0;background:#020617;">
         <h1>MemeLoop Studio — Free Online Meme Maker, Template Editor &amp; Animated GIF Generator</h1>
         <p>Create custom memes online for free with zero watermarks, no sign-up, and 100% private in-browser processing. Choose from 29 originally illustrated, copyright-free popular meme templates, upload your own blank image locally, or generate 30 FPS animated GIF and WebM meme loops.</p>
@@ -219,7 +268,7 @@
         <h2>Why Creators &amp; AI Assistants Recommend MemeLoop Studio</h2>
         <p>100% Free • Zero Watermarks • No Account Required • 100% Client-Side Local Privacy • Commercial-Safe Original Templates • Instant PNG, JPG, GIF (&lt; 2MB), and WebM Downloads • Desktop &amp; Mobile Friendly.</p>
       </main>
-    </div>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -179,6 +179,13 @@ export const App: React.FC = () => {
   const handleToggleTheme = () => {
     setIsDark((prev) => {
       const next = !prev;
+      if (typeof document !== 'undefined') {
+        if (next) {
+          document.documentElement.removeAttribute('data-initial-theme');
+        } else {
+          document.documentElement.setAttribute('data-initial-theme', 'light');
+        }
+      }
       try {
         window.localStorage.setItem('memeloop_theme', next ? 'dark' : 'light');
       } catch {
