@@ -1,0 +1,17 @@
+{
+  "name": "MemeLoop Studio — Free Meme Template Editor & Animated GIF Maker",
+  "short_name": "MemeLoop Studio",
+  "description": "Free, no-watermark browser meme template editor with 29 original copyright-free templates, drag-and-drop text boxes, and a 30 FPS animated GIF meme generator.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "categories": ["entertainment", "graphics", "photo", "utilities"],
+  "icons": [
+    {
+      "src": "/og-image.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
