@@ -14,7 +14,9 @@ const baseHtml = fs.readFileSync(indexPath, 'utf8');
 
 function applySiteUrl(content) {
   if (!rawSiteUrl) return content;
-  return content.replaceAll('https://memeloop.studio', rawSiteUrl);
+  return content
+    .replaceAll('https://memeloop.studio', rawSiteUrl)
+    .replaceAll('https://memeloopstudio.com', rawSiteUrl);
 }
 
 const updatedRootHtml = applySiteUrl(baseHtml);
@@ -93,7 +95,7 @@ for (const route of STATIC_ROUTES) {
 
   const canonicalUrl = rawSiteUrl
     ? `${rawSiteUrl}/${route.slug}`
-    : `https://memeloop.studio/${route.slug}`;
+    : `https://memeloopstudio.com/${route.slug}`;
 
   let routeHtml = updatedRootHtml
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${route.title}</title>`)

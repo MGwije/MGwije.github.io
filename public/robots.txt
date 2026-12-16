@@ -42,5 +42,5 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: /sitemap.xml
-# AI Machine-Readable Guide: /llms.txt
+Sitemap: https://memeloopstudio.com/sitemap.xml
+# AI Machine-Readable Guide: https://memeloopstudio.com/llms.txt
